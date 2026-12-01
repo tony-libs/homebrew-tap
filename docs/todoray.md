@@ -11,11 +11,14 @@ todoray 는 Dooray 업무·댓글·위키·캘린더·드라이브·자원 예�
 
 ```bash
 brew tap tony-libs/tap
+brew trust --formula tony-libs/tap/todoray   # Homebrew 7 이상: 공식 저장소가 아닌 formula 신뢰 (처음 한 번)
 brew install todoray
 todoray --version
 ```
 
 - GitHub 로그인이나 Go 설치는 필요 없습니다.
+- Homebrew 7 부터는 공식 저장소가 아닌 tap 의 formula 를 `brew trust` 로 신뢰 등록해야 설치됩니다.
+  빠뜨리면 신뢰하지 않은 formula 라며 설치가 멈춥니다. `brew --version` 이 7 미만이면 `brew update` 로 올리거나 이 줄을 건너뜁니다.
 - Linux 는 [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) 를 먼저 설치합니다.
 
 | 작업 | 명령 |
