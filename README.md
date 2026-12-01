@@ -5,9 +5,13 @@ tony-libs 도구를 Homebrew 로 설치하는 배포 저장소입니다.
 ## 설치
 
 ```bash
-brew tap tony-libs/tap          # 처음 한 번
+brew tap tony-libs/tap                       # 처음 한 번
+brew trust --formula tony-libs/tap/<도구>    # 도구마다 처음 한 번 (Homebrew 7 이상)
 brew install <도구>
 ```
+
+Homebrew 7 부터는 공식 저장소가 아닌 tap 의 formula 를 `brew trust` 로 신뢰 등록해야 설치됩니다.
+이 tap 의 도구를 모두 신뢰하려면 `brew trust --tap tony-libs/tap` 을 씁니다.
 
 업데이트는 `brew update && brew upgrade <도구>` 입니다. GitHub 로그인이나 Go 설치는 필요 없습니다.
 
