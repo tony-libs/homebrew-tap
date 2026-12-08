@@ -1,0 +1,34 @@
+# 이 파일은 tTerm 의 scripts/release.sh 가 만든다. 직접 고치지 않는다.
+class Tterm < Formula
+  desc "SSH gateway 를 거쳐 대상 시스템에 명령을 보내는 AI 에이전트용 CLI (위험 명령 승인)"
+  homepage "https://github.com/tony-libs/homebrew-tap"
+  version "0.1.0"
+
+  depends_on :macos
+
+  on_macos do
+    on_arm do
+      url "https://github.com/tony-libs/homebrew-tap/releases/download/tterm-v0.1.0/tterm_v0.1.0_darwin_arm64.tar.gz"
+      sha256 "5aa3b37d79ecdb19d1030e69ebaa62c2ce4d8a9de246ff47d2ac38a14fa3ff50"
+    end
+    on_intel do
+      url "https://github.com/tony-libs/homebrew-tap/releases/download/tterm-v0.1.0/tterm_v0.1.0_darwin_amd64.tar.gz"
+      sha256 "13af613d7db98907604250d7725800d0c1478a19c4a3f66c9791841f8c883cba"
+    end
+  end
+
+  def install
+    bin.install "tterm"
+  end
+
+  def caveats
+    <<~EOS
+      처음:          tterm init  (~/.tTerm/config.ini, hosts/ 편집 후) tterm daemon start
+      업그레이드 후: tterm daemon restart && tterm install claude  (daemon·스킬 갱신)
+    EOS
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/tterm version")
+  end
+end
