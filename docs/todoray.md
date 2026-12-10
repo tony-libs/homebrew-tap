@@ -77,6 +77,7 @@ Get-Clipboard | todoray auth login   # Windows PowerShell: 클립보드에 복�
 ### 2-3. 웹 주소 설정 (권장)
 
 `~/.config/todoray/env` 에 우리 회사 Dooray 웹 주소를 넣으면 결과에 업무·위키 링크(`webUrl`)가 붙습니다.
+Windows 는 `%USERPROFILE%\.config\todoray\env` 입니다 (PowerShell: `notepad $env:USERPROFILE\.config\todoray\env`).
 
 ```bash
 todoray config                  # 설정 파일 위치와 현재 값 확인 (처음 실행하면 파일이 만들어집니다)
