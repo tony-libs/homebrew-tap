@@ -2,23 +2,23 @@
 class Todoray < Formula
   desc "Dooray 업무·위키·캘린더·드라이브·자원 예약을 셸에서 다루는 CLI"
   homepage "https://github.com/tony-libs/homebrew-tap"
-  version "0.4.4"
+  version "0.4.5"
 
   on_macos do
     on_arm do
-      url "https://github.com/tony-libs/homebrew-tap/releases/download/v0.4.4/todoray_v0.4.4_darwin_arm64.tar.gz"
-      sha256 "0ba1a0db10ce662018667d37767bfec48f03ecb1fc6558e5f02a12f41919233a"
+      url "https://github.com/tony-libs/homebrew-tap/releases/download/todoray-v0.4.5/todoray_v0.4.5_darwin_arm64.tar.gz"
+      sha256 "0fb79963bbe7685c59ea45908eebdbaf5114a2d08e7a1fea3b70ac5e2ff045eb"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/tony-libs/homebrew-tap/releases/download/v0.4.4/todoray_v0.4.4_linux_amd64.tar.gz"
-      sha256 "f5e15e10d59e92dd654266104c83f40042d19021c60467ecbfbd2bbfa9b6d1a0"
+      url "https://github.com/tony-libs/homebrew-tap/releases/download/todoray-v0.4.5/todoray_v0.4.5_linux_amd64.tar.gz"
+      sha256 "02d8f4109f34611cc5f8e8fff813515f47350fdb9f6f4b0901d2f1b07799bb70"
     end
     on_arm do
-      url "https://github.com/tony-libs/homebrew-tap/releases/download/v0.4.4/todoray_v0.4.4_linux_arm64.tar.gz"
-      sha256 "3bbf02e66956327d5a6895746119ef1306baf23da6ea0bc6d1272381588b44b8"
+      url "https://github.com/tony-libs/homebrew-tap/releases/download/todoray-v0.4.5/todoray_v0.4.5_linux_arm64.tar.gz"
+      sha256 "1b6a5492e252b27d94fd1e821ff4703b40d7b992f708b3494fa5ffb66602014c"
     end
   end
 
