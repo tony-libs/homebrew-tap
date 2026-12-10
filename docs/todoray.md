@@ -37,7 +37,7 @@ PowerShell 에서 실행합니다. [Scoop](https://scoop.sh) 이 없으면 첫 �
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser   # Scoop 이 없을 때만
 Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression          # Scoop 이 없을 때만
 
-scoop bucket add tony-libs https://github.com/tony-libs/scoop-bucket
+scoop bucket add nhncx https://github.com/nhncx/scoop-bucket
 scoop install todoray
 todoray --version
 ```
