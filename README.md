@@ -15,11 +15,13 @@ Homebrew 7 부터는 공식 저장소가 아닌 tap 의 formula 를 `brew trust`
 
 업데이트는 `brew update && brew upgrade <도구>` 입니다. GitHub 로그인이나 Go 설치는 필요 없습니다.
 
+Windows 는 Homebrew 를 쓸 수 없어 [tony-libs/scoop-bucket](https://github.com/tony-libs/scoop-bucket) 에서 Scoop 으로 설치합니다.
+
 ## 도구
 
 | 도구 | 설명 | 지원 환경 | 가이드 |
 |---|---|---|---|
-| `todoray` | Dooray 업무·위키·캘린더·드라이브·자원 예약을 셸에서 다루는 CLI (AI 도구용 JSON 출력) | macOS arm64, Linux amd64·arm64 | [docs/todoray.md](docs/todoray.md) |
+| `todoray` | Dooray 업무·위키·캘린더·드라이브·자원 예약을 셸에서 다루는 CLI (AI 도구용 JSON 출력) | macOS arm64, Linux amd64·arm64 (Windows 는 [scoop-bucket](https://github.com/tony-libs/scoop-bucket)) | [docs/todoray.md](docs/todoray.md) |
 
 ## 이 저장소의 규칙
 
