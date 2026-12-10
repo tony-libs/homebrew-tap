@@ -2,18 +2,18 @@
 class Tterm < Formula
   desc "SSH gateway 를 거쳐 대상 시스템에 명령을 보내는 AI 에이전트용 CLI (위험 명령 승인)"
   homepage "https://github.com/tony-libs/homebrew-tap"
-  version "0.5.0"
+  version "0.5.1"
 
   depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/tony-libs/homebrew-tap/releases/download/tterm-v0.5.0/tterm_v0.5.0_darwin_arm64.tar.gz"
-      sha256 "8f8e0811a18ffb797e20e66e65ee53a4e1e84ce0e22270a46e80ff9a1848eda6"
+      url "https://github.com/tony-libs/homebrew-tap/releases/download/tterm-v0.5.1/tterm_v0.5.1_darwin_arm64.tar.gz"
+      sha256 "cc9e7955dc462b744114083cd52a919286c01210ee55e86e8ce0a966785c5aa7"
     end
     on_intel do
-      url "https://github.com/tony-libs/homebrew-tap/releases/download/tterm-v0.5.0/tterm_v0.5.0_darwin_amd64.tar.gz"
-      sha256 "8c54caccbcabb8b8d7c1b484c3067a437dfd491db59c4e052a6d7c007fa9842b"
+      url "https://github.com/tony-libs/homebrew-tap/releases/download/tterm-v0.5.1/tterm_v0.5.1_darwin_amd64.tar.gz"
+      sha256 "84b1a5f1d15281a8720261017a7b5fcad62a8e7b899e33886e4a48eaea689f15"
     end
   end
 
