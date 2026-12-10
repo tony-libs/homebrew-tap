@@ -1,16 +1,14 @@
-# todoray — 설치·사용 가이드
+# todoray — 설치·사용 가이드 (macOS·Linux)
 
 todoray 는 Dooray 업무·댓글·위키·캘린더·드라이브·자원 예약을 터미널에서 조회하고 다루는 명령행 도구입니다.
 결과를 JSON 으로 내기 때문에 Claude Code 같은 AI 도구가 그대로 읽고 쓸 수 있습니다.
 
+> Windows 는 [nhncx/scoop-bucket 의 Windows 가이드](https://github.com/nhncx/scoop-bucket/blob/main/docs/todoray.md)를 봅니다.
 > 다른 도구 목록과 공통 설치법은 [tap 첫 화면](https://github.com/tony-libs/homebrew-tap)에 있습니다.
 
 ## 1. 설치
 
-지원 환경: **macOS (Apple 칩)**, **Linux (amd64·arm64)**, **Windows (x64·ARM64)**.
-macOS·Linux 는 Homebrew, Windows 는 Scoop 으로 설치합니다. GitHub 로그인이나 Go 설치는 필요 없습니다.
-
-### 1-1. macOS·Linux (Homebrew)
+지원 환경: **macOS (Apple 칩)**, **Linux (amd64·arm64)**. Homebrew 로 설치합니다. GitHub 로그인이나 Go 설치는 필요 없습니다.
 
 ```bash
 brew tap tony-libs/tap
@@ -29,28 +27,6 @@ todoray --version
 | 삭제 | `brew uninstall todoray` (토큰·설정 `~/.config/todoray` 는 남습니다) |
 | 설치 확인 | `brew info todoray` |
 
-### 1-2. Windows (Scoop)
-
-PowerShell 에서 실행합니다. [Scoop](https://scoop.sh) 이 없으면 첫 두 줄로 먼저 설치합니다 (관리자 권한 불필요).
-
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser   # Scoop 이 없을 때만
-Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression          # Scoop 이 없을 때만
-
-scoop bucket add nhncx https://github.com/nhncx/scoop-bucket
-scoop install todoray
-todoray --version
-```
-
-| 작업 | 명령 |
-|---|---|
-| 업데이트 | `scoop update; scoop update todoray` |
-| 삭제 | `scoop uninstall todoray` (토큰·설정 `%USERPROFILE%\.config\todoray` 는 남습니다) |
-| 설치 확인 | `scoop info todoray` |
-
-- 명령은 **Windows Terminal(PowerShell)** 에서 쓰기를 권장합니다. 예전 `cmd.exe` 창은 한글 결과가 깨질 수 있습니다.
-- 서명하지 않은 실행 파일이라 백신·SmartScreen 이 경고할 수 있습니다. 회사 보안 정책으로 막히면 보안 담당에 문의합니다.
-
 ## 2. 처음 설정
 
 ### 2-1. Dooray API 토큰 만들기
@@ -65,19 +41,13 @@ todoray auth login              # 프롬프트에 토큰을 붙여 넣습니다 
 pbpaste | todoray auth login    # macOS: 클립보드에 복사한 토큰을 바로 저장
 ```
 
-```powershell
-Get-Clipboard | todoray auth login   # Windows PowerShell: 클립보드에 복사한 토큰을 바로 저장
-```
-
 - 토큰은 `~/.config/todoray/.token` 에 나만 읽을 수 있는 권한(0600)으로 저장됩니다.
-  Windows 는 `%USERPROFILE%\.config\todoray\.token` 이며, 사용자 폴더의 Windows 접근 권한으로 보호됩니다.
 - 저장 전에 토큰이 유효한지 Dooray 에 확인합니다. 결과에 내 이름이 나오면 성공입니다.
 - `todoray auth login <토큰>` 처럼 명령행에 토큰을 쓰지 않습니다 (셸 기록에 남습니다).
 
 ### 2-3. 웹 주소 설정 (권장)
 
 `~/.config/todoray/env` 에 우리 회사 Dooray 웹 주소를 넣으면 결과에 업무·위키 링크(`webUrl`)가 붙습니다.
-Windows 는 `%USERPROFILE%\.config\todoray\env` 입니다 (PowerShell: `notepad $env:USERPROFILE\.config\todoray\env`).
 
 ```bash
 todoray config                  # 설정 파일 위치와 현재 값 확인 (처음 실행하면 파일이 만들어집니다)
@@ -155,12 +125,10 @@ Dooray API 자체의 제약은 `todoray help limits` 에 정리되어 있습니�
 | 증상 | 해결 |
 |---|---|
 | 종료 코드 3, `"kind": "auth"` | 토큰이 없거나 만료되었습니다. `todoray auth login` 을 다시 실행합니다 |
-| 토큰 파일 권한 오류 (macOS·Linux) | `chmod 600 ~/.config/todoray/.token` |
+| 토큰 파일 권한 오류 | `chmod 600 ~/.config/todoray/.token` |
 | 결과에 `webUrl` 이 없음 | `~/.config/todoray/env` 에 `DOORAY_WEB_URL` 을 넣습니다 |
 | 이름으로 사람·프로젝트를 못 찾음 | 오류의 `hint` 에 나온 명령으로 후보를 확인하고 ID 로 다시 시도합니다 |
 | 큰 파일 송수신이 끊김 | `--timeout 5m` 처럼 제한 시간을 늘립니다 |
 | `brew upgrade` 해도 버전이 그대로 | `brew update` 를 먼저 실행합니다. `which todoray` 로 다른 위치의 todoray 가 먼저 잡히는지 확인합니다 |
-| Windows 에서 한글이 깨짐 | Windows Terminal 에서 실행합니다. `cmd.exe` 라면 `chcp 65001` 로 UTF-8 로 바꿉니다 |
-| `scoop update todoray` 해도 버전이 그대로 | `scoop update` 로 bucket 을 먼저 갱신합니다 |
 
 오류는 stderr 에 JSON 으로 나옵니다. 종료 코드: `0` 성공, `1` API·입출력 오류, `2` 사용법 오류, `3` 인증 오류.
